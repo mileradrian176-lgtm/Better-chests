@@ -13,24 +13,45 @@ jobs:
       - name: Unpack the source zip
         run: unzip -o better-starter-chest.zip
 
-      # ForgeGradle 2.3 (Forge 1.12.2) only works with Java 8 and Gradle 4.x
+      # The old ForgeGradle 2.3 can no longer download Forge 1.12.2, so we build
+      # with the maintained CleanroomMC template (RetroFuturaGradle) instead.
+      - name: Get the build template
+        run: git clone --depth 1 https://github.com/CleanroomMC/ForgeDevEnv.git template
+
+      - name: Put our mod into the template
+        run: |
+          cd template
+          rm -rf src/main/java/* src/test
+          cp -r ../BetterStarterChest/src/main/java/* src/main/java/
+          sed -i -E 's/^mod_id[[:space:]]*=.*/mod_id = betterstarterchest/' gradle.properties
+          sed -i -E 's/^mod_name[[:space:]]*=.*/mod_name = Better Starter Chest/' gradle.properties
+          sed -i -E 's/^root_package[[:space:]]*=.*/root_package = com.betterstarterchest/' gradle.properties
+          sed -i -E 's/^mod_version[[:space:]]*=.*/mod_version = 1.0.0/' gradle.properties
+          echo "---- gradle.properties ----"
+          cat gradle.properties
+          echo "---- source files ----"
+          find src -type f | sort
+
+      # Minecraft 1.12.2 code must be compiled with Java 8; Gradle itself runs on a newer Java.
       - uses: actions/setup-java@v4
+        id: java8
         with:
           distribution: temurin
           java-version: 8
 
-      - name: Install Gradle 4.10.3
-        run: |
-          wget -q https://services.gradle.org/distributions/gradle-4.10.3-bin.zip
-          unzip -q gradle-4.10.3-bin.zip -d "$HOME"
-          echo "$HOME/gradle-4.10.3/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
 
       - name: Build
-        working-directory: BetterStarterChest
-        run: gradle setupCiWorkspace build --no-daemon
+        working-directory: template
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon --stacktrace -Porg.gradle.java.installations.paths=${{ steps.java8.outputs.path }}
 
       - name: Upload the jar
         uses: actions/upload-artifact@v4
         with:
           name: better-starter-chest-jar
-          path: BetterStarterChest/build/libs/*.jar
+          path: template/build/libs/*.jar
