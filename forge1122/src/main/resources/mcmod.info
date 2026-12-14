@@ -1,0 +1,13 @@
+[
+  {
+    "modid": "betterstarterchest",
+    "name": "Better Starter Chest",
+    "description": "Pick a starter chest (Normal, Better or Best) when creating a new world.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "authorList": [],
+    "credits": "",
+    "url": "",
+    "useDependencyInformation": false
+  }
+]
