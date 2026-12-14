@@ -9,7 +9,7 @@ public class BetterStarterChestClient implements ClientModInitializer {
     @Override public void onInitializeClient() {
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
             if (screen instanceof CreateWorldScreen) {
-                screen.addDrawableChild(new ButtonWidget(8, 8, 170, 20, label(), button -> {
+                ((ScreenAccessor) screen).betterStarterChest$addDrawableChild(new ButtonWidget(8, 8, 170, 20, label(), button -> {
                     StarterTier.selected = StarterTier.selected.next();
                     button.setMessage(label());
                 }));
