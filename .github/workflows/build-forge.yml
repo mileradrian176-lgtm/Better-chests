@@ -16,6 +16,8 @@ jobs:
           mkdir -p template/src/main/java/com/betterstarterchest template/src/main/resources
           cp forge1122/src/main/java/com/betterstarterchest/*.java template/src/main/java/com/betterstarterchest/
           cp forge1122/src/main/resources/mcmod.info template/src/main/resources/
+          # Resolve Forge metadata placeholders before the template's resource expansion.
+          sed -i 's/\${version}/1.0.1/g; s/\${mcversion}/1.12.2/g' template/src/main/resources/mcmod.info
           cd template
           sed -i -E 's/^mod_id[[:space:]]*=.*/mod_id = betterstarterchest/' gradle.properties
           sed -i -E 's/^mod_name[[:space:]]*=.*/mod_name = Better Starter Chest/' gradle.properties

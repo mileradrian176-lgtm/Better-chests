@@ -7,8 +7,6 @@ import net.minecraft.block.entity.ChestBlockEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.loot.LootTable;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
@@ -45,12 +43,11 @@ public class BetterStarterChest implements ModInitializer {
         Random random = new Random(world.getRandom().nextLong());
         List<ItemStack> loot = new ArrayList<>();
         if (tier == StarterTier.NORMAL) {
-            RegistryKey<LootTable> key = RegistryKey.of(RegistryKeys.LOOT_TABLE,
+            LootTable table = world.getServer().getLootManager().getLootTable(
                     new Identifier("chests/spawn_bonus_chest"));
-            LootTable table = world.getServer().getLootManager().getLootTable(key);
             loot.addAll(table.generateLoot(new net.minecraft.loot.context.LootContextParameterSet.Builder(world)
                     .add(net.minecraft.loot.context.LootContextParameters.ORIGIN, net.minecraft.util.math.Vec3d.ofCenter(chosen))
-                    .build(net.minecraft.loot.context.LootContextTypes.CHEST), random));
+                    .build(net.minecraft.loot.context.LootContextTypes.CHEST), random.nextLong()));
             if (random.nextDouble() < 0.001) { loot.add(new ItemStack(Items.ELYTRA)); loot.add(new ItemStack(Items.FIREWORK_ROCKET,32)); }
         } else {
             loot.addAll(StarterLoot.roll(tier, random));
