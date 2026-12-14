@@ -12,6 +12,7 @@ jobs:
         run: git clone --depth 1 https://github.com/CleanroomMC/ForgeDevEnv.git template
       - name: Copy fixed mod sources
         run: |
+          rm -f template/src/main/java/com/example/modid/ExampleMod.java
           mkdir -p template/src/main/java/com/betterstarterchest template/src/main/resources
           cp forge1122/src/main/java/com/betterstarterchest/*.java template/src/main/java/com/betterstarterchest/
           cp forge1122/src/main/resources/mcmod.info template/src/main/resources/
