@@ -3,6 +3,8 @@ on:
   push:
     branches: [ "port-work" ]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,3 +26,14 @@ jobs:
           name: better-starter-chest-fabric-1.20.0
           path: fabric1200/build/libs/*.jar
           if-no-files-found: error
+      - name: Publish direct JAR download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: fabric-1.20.0-latest
+          name: Better Starter Chest - Fabric 1.20.0 (latest build)
+          target_commitish: port-work
+          prerelease: true
+          make_latest: false
+          files: fabric1200/build/libs/*.jar
+          overwrite_files: true
+          fail_on_unmatched_files: true
