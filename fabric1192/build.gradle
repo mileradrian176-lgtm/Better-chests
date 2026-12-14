@@ -1,7 +1,7 @@
 plugins {
     id 'fabric-loom' version '1.1-SNAPSHOT'
 }
-version = '1.0.1'
+version = '1.0.2'
 group = 'com.betterstarterchest'
 base { archivesName = 'better-starter-chest-fabric-1.19.2' }
 
@@ -13,3 +13,6 @@ dependencies {
     modImplementation 'net.fabricmc.fabric-api:fabric-api:0.76.1+1.19.2'
 }
 java { toolchain { languageVersion = JavaLanguageVersion.of(17) } }
+
+// Include the client entrypoint in the published mod JAR.
+sourceSets.main.java.srcDir 'src/client/java'
