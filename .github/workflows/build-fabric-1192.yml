@@ -6,6 +6,8 @@ on:
       - "fabric1192/**"
       - ".github/workflows/build-fabric-1192.yml"
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,3 +29,13 @@ jobs:
           name: better-starter-chest-fabric-1.19.2
           path: fabric1192/build/libs/*.jar
           if-no-files-found: error
+      - name: Publish direct JAR release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: fabric-1.19.2-latest
+          name: Better Starter Chest - Fabric 1.19.2 (latest build)
+          target_commitish: port-work
+          prerelease: true
+          make_latest: false
+          files: fabric1192/build/libs/*.jar
+          overwrite_files: true
