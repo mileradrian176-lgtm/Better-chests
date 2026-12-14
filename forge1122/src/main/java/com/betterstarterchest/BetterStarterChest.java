@@ -10,6 +10,9 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
+import net.minecraft.world.storage.loot.LootTable;
+import net.minecraft.world.storage.loot.LootContext;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.Mod;
@@ -41,16 +44,25 @@ public class BetterStarterChest {
         if (!(te instanceof TileEntityChest)) return;
         TileEntityChest chest = (TileEntityChest) te;
         long seed = world.rand.nextLong();
+        List<ItemStack> items;
+        Random lootRandom = new Random(seed);
         if (tier == StarterTier.NORMAL) {
-            chest.setLootTable(new ResourceLocation("minecraft", "chests/spawn_bonus_chest"), seed);
+            LootTable table = world.getLootTableManager().getLootTableFromLocation(
+                    new ResourceLocation("minecraft", "chests/spawn_bonus_chest"));
+            LootContext context = new LootContext.Builder((WorldServer) world).withLuck(0.0F).build();
+            items = table.generateLootForPools(lootRandom, context);
+            if (lootRandom.nextDouble() < 0.001D) {
+                items.add(new ItemStack(net.minecraft.init.Items.ELYTRA));
+                items.add(new ItemStack(net.minecraft.init.Items.FIREWORKS, 32));
+            }
         } else {
-            List<ItemStack> items = StarterLoot.roll(tier, new Random(seed));
-            List<Integer> slots = new ArrayList<Integer>();
-            for (int i=0; i<chest.getSizeInventory(); i++) slots.add(i);
-            Collections.shuffle(slots, new Random(seed ^ 0x5DEECE66DL));
-            for (int i=0; i<items.size() && i<slots.size(); i++) chest.setInventorySlotContents(slots.get(i), items.get(i));
-            chest.markDirty();
+            items = StarterLoot.roll(tier, lootRandom);
         }
+        List<Integer> slots = new ArrayList<Integer>();
+        for (int i=0; i<chest.getSizeInventory(); i++) slots.add(i);
+        Collections.shuffle(slots, lootRandom);
+        for (int i=0; i<items.size() && i<slots.size(); i++) chest.setInventorySlotContents(slots.get(i), items.get(i));
+        chest.markDirty();
         StarterTier.selected = StarterTier.NORMAL;
     }
 
