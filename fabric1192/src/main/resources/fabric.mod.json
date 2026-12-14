@@ -5,6 +5,7 @@
   "name": "Better Starter Chest",
   "description": "Choose Normal, Better or Best starter chest when creating a world.",
   "environment": "*",
+  "mixins": ["betterstarterchest.mixins.json"],
   "entrypoints": {
     "main": ["com.betterstarterchest.BetterStarterChest"],
     "client": ["com.betterstarterchest.BetterStarterChestClient"]
