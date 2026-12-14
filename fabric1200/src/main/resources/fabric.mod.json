@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "betterstarterchest",
+  "version": "1.0.1",
+  "name": "Better Starter Chest",
+  "description": "Choose Normal, Better or Best starter chest when creating a world.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.betterstarterchest.BetterStarterChest"],
+    "client": ["com.betterstarterchest.BetterStarterChestClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.14.21",
+    "minecraft": "1.20",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
