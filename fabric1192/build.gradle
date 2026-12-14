@@ -1,0 +1,15 @@
+plugins {
+    id 'fabric-loom' version '1.1-SNAPSHOT'
+}
+version = '1.0.1'
+group = 'com.betterstarterchest'
+base { archivesName = 'better-starter-chest-fabric-1.19.2' }
+
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.19.2'
+    mappings 'net.fabricmc:yarn:1.19.2+build.28:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.14.21'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.76.1+1.19.2'
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(17) } }
