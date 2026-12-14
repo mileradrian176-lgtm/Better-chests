@@ -1,5 +1,6 @@
 package com.betterstarterchest;
 import net.fabricmc.api.ClientModInitializer;
+import com.betterstarterchest.mixin.ScreenAccessor;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.gui.screen.world.CreateWorldScreen;
 import net.minecraft.client.gui.widget.ButtonWidget;
