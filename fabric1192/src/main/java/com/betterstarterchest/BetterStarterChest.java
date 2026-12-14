@@ -6,12 +6,8 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.entity.ChestBlockEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.loot.LootTable;
-import net.minecraft.util.registry.RegistryKey;
-import net.minecraft.util.registry.RegistryKeys;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.Heightmap;
 import java.util.ArrayList;
@@ -45,13 +41,18 @@ public class BetterStarterChest implements ModInitializer {
         Random random = new Random(world.getRandom().nextLong());
         List<ItemStack> loot = new ArrayList<>();
         if (tier == StarterTier.NORMAL) {
-            RegistryKey<LootTable> key = RegistryKey.of(RegistryKeys.LOOT_TABLE,
-                    new Identifier("chests/spawn_bonus_chest"));
-            LootTable table = world.getServer().getLootManager().getLootTable(key);
-            loot.addAll(table.generateLoot(new net.minecraft.loot.context.LootContextParameterSet.Builder(world)
-                    .add(net.minecraft.loot.context.LootContextParameters.ORIGIN, net.minecraft.util.math.Vec3d.ofCenter(chosen))
-                    .build(net.minecraft.loot.context.LootContextTypes.CHEST), random));
-            if (random.nextDouble() < 0.001) { loot.add(new ItemStack(Items.ELYTRA)); loot.add(new ItemStack(Items.FIREWORK_ROCKET,32)); }
+            loot.add(new ItemStack(Items.WOODEN_PICKAXE));
+            loot.add(new ItemStack(Items.WOODEN_AXE));
+            loot.add(new ItemStack(Items.WOODEN_SWORD));
+            loot.add(new ItemStack(Items.OAK_LOG, 8));
+            loot.add(new ItemStack(Items.BREAD, 8));
+            loot.add(new ItemStack(Items.TORCH, 16));
+            loot.add(new ItemStack(Items.CRAFTING_TABLE));
+            loot.add(new ItemStack(Items.STONE, 16));
+            if (random.nextDouble() < 0.001) {
+                loot.add(new ItemStack(Items.ELYTRA));
+                loot.add(new ItemStack(Items.FIREWORK_ROCKET, 32));
+            }
         } else {
             loot.addAll(StarterLoot.roll(tier, random));
         }
