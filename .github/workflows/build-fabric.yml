@@ -21,6 +21,14 @@ jobs:
       - name: Build Fabric 1.20.0
         working-directory: fabric1200
         run: gradle build --no-daemon
+      - name: Verify client entrypoint is packaged
+        working-directory: fabric1200
+        run: |
+          set -euo pipefail
+          jar_file="build/libs/better-starter-chest-fabric-1.20.0-1.0.2.jar"
+          test -f "$jar_file"
+          jar tf "$jar_file" | grep -Fx 'com/betterstarterchest/BetterStarterChestClient.class'
+          unzip -p "$jar_file" fabric.mod.json | grep -F '"client": ["com.betterstarterchest.BetterStarterChestClient"]'
       - uses: actions/upload-artifact@v4
         with:
           name: better-starter-chest-fabric-1.20.0
