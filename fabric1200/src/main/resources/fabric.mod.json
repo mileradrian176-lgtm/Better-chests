@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "betterstarterchest",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "Better Starter Chest",
   "description": "Choose Normal, Better or Best starter chest when creating a world.",
   "environment": "*",
