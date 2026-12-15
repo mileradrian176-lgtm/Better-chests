@@ -8,7 +8,6 @@ import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
 
 public class BetterStarterChestClient implements ClientModInitializer {
-
     @Override
     public void onInitializeClient() {
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
@@ -16,12 +15,12 @@ public class BetterStarterChestClient implements ClientModInitializer {
                 return;
             }
 
-            // Bottom left, next to the Create New World / Cancel buttons.
-            ButtonWidget button = ButtonWidget.builder(label(), b -> {
-                StarterTier.selected = StarterTier.selected.next();
-                b.setMessage(label());
-            }).dimensions(8, scaledHeight - 28, 170, 20).build();
-
+            ButtonWidget button = new ButtonWidget(
+                8, scaledHeight - 28, 170, 20, label(), b -> {
+                    StarterTier.selected = StarterTier.selected.next();
+                    b.setMessage(label());
+                }
+            );
             Screens.getButtons(screen).add(button);
         });
     }
