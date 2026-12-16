@@ -10,6 +10,9 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
+import net.minecraft.world.storage.loot.LootContext;
+import net.minecraft.world.storage.loot.LootTable;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.Mod;
@@ -39,14 +42,14 @@ public class BetterStarterChest {
         MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
         // Only for singleplayer worlds, and only for brand new worlds (time ~ 0)
         if (server == null || !server.isSinglePlayer()) return;
-        World world = server.worldServerForDimension(0);
+        WorldServer world = server.worldServerForDimension(0);
         if (world.getTotalWorldTime() > 40L) return;
 
         StarterTier tier = StarterTier.selected;
         BlockPos pos = findSpot(world, world.getSpawnPoint());
-        if (world.getBlockState(pos).getBlock() == Blocks.CHEST) return; // already placed
+        if (world.getBlockState(pos).getBlock() == Blocks.chest) return; // already placed
 
-        world.setBlockState(pos, Blocks.CHEST.getDefaultState());
+        world.setBlockState(pos, Blocks.chest.getDefaultState());
         TileEntity te = world.getTileEntity(pos);
         if (!(te instanceof TileEntityChest)) return;
         TileEntityChest chest = (TileEntityChest) te;
@@ -54,7 +57,11 @@ public class BetterStarterChest {
         long seed = world.rand.nextLong();
         if (tier == StarterTier.NORMAL) {
             // normal = the same loot as Minecraft's own bonus chest
-            chest.setLootTable(new ResourceLocation("minecraft", "chests/spawn_bonus_chest"), seed);
+            LootTable table = world.getLootTableManager()
+                    .getLootTableFromLocation(new ResourceLocation("minecraft", "chests/spawn_bonus_chest"));
+            LootContext ctx = new LootContext.Builder(world).build();
+            table.fillInventory(chest, new Random(seed), ctx);
+            chest.markDirty();
         } else {
             Random rnd = new Random(seed);
             List<ItemStack> items = StarterLoot.roll(tier, rnd);

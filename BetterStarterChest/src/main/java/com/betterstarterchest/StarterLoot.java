@@ -17,53 +17,53 @@ public final class StarterLoot {
 
         if (tier == StarterTier.BETTER) {
             // 100% items
-            add(out, rnd, new ItemStack(Items.IRON_INGOT, 16), 1.0);
-            add(out, rnd, new ItemStack(Items.STONE_PICKAXE), 1.0);
-            add(out, rnd, new ItemStack(Items.STONE_AXE), 1.0);
-            add(out, rnd, new ItemStack(Items.STONE_SHOVEL), 1.0);
-            add(out, rnd, new ItemStack(Items.STONE_SWORD), 1.0);
-            add(out, rnd, new ItemStack(Blocks.COBBLESTONE, 32), 1.0);
-            add(out, rnd, new ItemStack(Items.COAL, 16), 1.0);
-            add(out, rnd, new ItemStack(Blocks.TORCH, 32), 1.0);
-            add(out, rnd, new ItemStack(Blocks.LOG, 16, 0), 1.0); // oak
-            add(out, rnd, new ItemStack(Items.COOKED_BEEF, 12), 1.0);
-            add(out, rnd, new ItemStack(Blocks.CRAFTING_TABLE), 1.0);
-            add(out, rnd, new ItemStack(Blocks.FURNACE), 1.0);
+            add(out, rnd, new ItemStack(Items.iron_ingot, 16), 1.0);
+            add(out, rnd, new ItemStack(Items.stone_pickaxe), 1.0);
+            add(out, rnd, new ItemStack(Items.stone_axe), 1.0);
+            add(out, rnd, new ItemStack(Items.stone_shovel), 1.0);
+            add(out, rnd, new ItemStack(Items.stone_sword), 1.0);
+            add(out, rnd, new ItemStack(Blocks.cobblestone, 32), 1.0);
+            add(out, rnd, new ItemStack(Items.coal, 16), 1.0);
+            add(out, rnd, new ItemStack(Blocks.torch, 32), 1.0);
+            add(out, rnd, new ItemStack(Blocks.log, 16, 0), 1.0); // oak
+            add(out, rnd, new ItemStack(Items.cooked_beef, 12), 1.0);
+            add(out, rnd, new ItemStack(Blocks.crafting_table), 1.0);
+            add(out, rnd, new ItemStack(Blocks.furnace), 1.0);
             // chance items
-            add(out, rnd, new ItemStack(Items.BUCKET), 0.5);
-            add(out, rnd, new ItemStack(Items.SHIELD), 0.4);
-            add(out, rnd, new ItemStack(Items.BOW), 0.3);
-            add(out, rnd, new ItemStack(Items.ARROW, 16), 0.3);
+            add(out, rnd, new ItemStack(Items.bucket), 0.5);
+            add(out, rnd, new ItemStack(Items.shield), 0.4);
+            add(out, rnd, new ItemStack(Items.bow), 0.3);
+            add(out, rnd, new ItemStack(Items.arrow, 16), 0.3);
         } else if (tier == StarterTier.BEST) {
             // 100% iron
-            add(out, rnd, new ItemStack(Items.IRON_INGOT, 32), 1.0);
-            add(out, rnd, new ItemStack(Items.IRON_PICKAXE), 1.0);
-            add(out, rnd, new ItemStack(Items.IRON_AXE), 1.0);
-            add(out, rnd, new ItemStack(Items.IRON_SHOVEL), 1.0);
-            add(out, rnd, new ItemStack(Items.IRON_SWORD), 1.0);
-            add(out, rnd, new ItemStack(Items.IRON_HELMET), 1.0);
-            add(out, rnd, new ItemStack(Items.IRON_CHESTPLATE), 1.0);
-            add(out, rnd, new ItemStack(Items.IRON_LEGGINGS), 1.0);
-            add(out, rnd, new ItemStack(Items.IRON_BOOTS), 1.0);
+            add(out, rnd, new ItemStack(Items.iron_ingot, 32), 1.0);
+            add(out, rnd, new ItemStack(Items.iron_pickaxe), 1.0);
+            add(out, rnd, new ItemStack(Items.iron_axe), 1.0);
+            add(out, rnd, new ItemStack(Items.iron_shovel), 1.0);
+            add(out, rnd, new ItemStack(Items.iron_sword), 1.0);
+            add(out, rnd, new ItemStack(Items.iron_helmet), 1.0);
+            add(out, rnd, new ItemStack(Items.iron_chestplate), 1.0);
+            add(out, rnd, new ItemStack(Items.iron_leggings), 1.0);
+            add(out, rnd, new ItemStack(Items.iron_boots), 1.0);
             // other 100% stuff
-            add(out, rnd, new ItemStack(Items.SHIELD), 1.0);
-            add(out, rnd, new ItemStack(Items.BUCKET), 1.0);
-            add(out, rnd, new ItemStack(Items.BOW), 1.0);
-            add(out, rnd, new ItemStack(Items.ARROW, 32), 1.0);
-            add(out, rnd, new ItemStack(Items.COOKED_BEEF, 32), 1.0);
-            add(out, rnd, new ItemStack(Blocks.TORCH, 64), 1.0);
-            add(out, rnd, new ItemStack(Blocks.LOG, 32, 0), 1.0); // oak
-            add(out, rnd, new ItemStack(Blocks.COBBLESTONE, 64), 1.0);
-            add(out, rnd, new ItemStack(Items.COAL, 32), 1.0);
-            add(out, rnd, new ItemStack(Blocks.CRAFTING_TABLE), 1.0);
-            add(out, rnd, new ItemStack(Blocks.FURNACE), 1.0);
+            add(out, rnd, new ItemStack(Items.shield), 1.0);
+            add(out, rnd, new ItemStack(Items.bucket), 1.0);
+            add(out, rnd, new ItemStack(Items.bow), 1.0);
+            add(out, rnd, new ItemStack(Items.arrow, 32), 1.0);
+            add(out, rnd, new ItemStack(Items.cooked_beef, 32), 1.0);
+            add(out, rnd, new ItemStack(Blocks.torch, 64), 1.0);
+            add(out, rnd, new ItemStack(Blocks.log, 32, 0), 1.0); // oak
+            add(out, rnd, new ItemStack(Blocks.cobblestone, 64), 1.0);
+            add(out, rnd, new ItemStack(Items.coal, 32), 1.0);
+            add(out, rnd, new ItemStack(Blocks.crafting_table), 1.0);
+            add(out, rnd, new ItemStack(Blocks.furnace), 1.0);
             // 20% diamond (each rolled separately)
-            add(out, rnd, new ItemStack(Items.DIAMOND, 3), 0.2);
-            add(out, rnd, new ItemStack(Items.DIAMOND_PICKAXE), 0.2);
-            add(out, rnd, new ItemStack(Items.DIAMOND_SWORD), 0.2);
+            add(out, rnd, new ItemStack(Items.diamond, 3), 0.2);
+            add(out, rnd, new ItemStack(Items.diamond_pickaxe), 0.2);
+            add(out, rnd, new ItemStack(Items.diamond_sword), 0.2);
             // chance extras
-            add(out, rnd, new ItemStack(Items.GOLDEN_APPLE, 3), 0.5);
-            add(out, rnd, new ItemStack(Items.ENDER_PEARL, 4), 0.3);
+            add(out, rnd, new ItemStack(Items.golden_apple, 3), 0.5);
+            add(out, rnd, new ItemStack(Items.ender_pearl, 4), 0.3);
         }
         return out;
     }
