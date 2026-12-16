@@ -32,22 +32,19 @@ public class BetterStarterChest {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
-        if (event.getSide() == Side.CLIENT) {
-            MinecraftForge.EVENT_BUS.register(new ClientEvents());
-        }
+        if (event.getSide() == Side.CLIENT) MinecraftForge.EVENT_BUS.register(new ClientEvents());
     }
 
     @Mod.EventHandler
     public void serverStarted(FMLServerStartedEvent event) {
         MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
-        // Only for singleplayer worlds, and only for brand new worlds (time ~ 0)
         if (server == null || !server.isSinglePlayer()) return;
         WorldServer world = server.worldServerForDimension(0);
         if (world.getTotalWorldTime() > 40L) return;
 
         StarterTier tier = StarterTier.selected;
         BlockPos pos = findSpot(world, world.getSpawnPoint());
-        if (world.getBlockState(pos).getBlock() == Blocks.chest) return; // already placed
+        if (world.getBlockState(pos).getBlock() == Blocks.chest) return;
 
         world.setBlockState(pos, Blocks.chest.getDefaultState());
         TileEntity te = world.getTileEntity(pos);
@@ -56,11 +53,11 @@ public class BetterStarterChest {
 
         long seed = world.rand.nextLong();
         if (tier == StarterTier.NORMAL) {
-            // normal = the same loot as Minecraft's own bonus chest
-            LootTable table = world.getLootTableManager()
-                    .getLootTableFromLocation(new ResourceLocation("minecraft", "chests/spawn_bonus_chest"));
-            LootContext ctx = new LootContext.Builder(world).build();
-            table.fillInventory(chest, new Random(seed), ctx);
+            try {
+                fillBonus(world, chest, new Random(seed));
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
             chest.markDirty();
         } else {
             Random rnd = new Random(seed);
@@ -73,25 +70,49 @@ public class BetterStarterChest {
             }
             chest.markDirty();
         }
-
-        StarterTier.selected = StarterTier.NORMAL; // reset for the next world
+        StarterTier.selected = StarterTier.NORMAL;
     }
 
     private static BlockPos findSpot(World world, BlockPos spawn) {
         int[][] offsets = {{2, 0}, {-2, 0}, {0, 2}, {0, -2}, {3, 3}, {-3, -3}, {3, -3}, {-3, 3}};
         BlockPos fallback = null;
         for (int[] o : offsets) {
-            int x = spawn.getX() + o[0];
-            int z = spawn.getZ() + o[1];
+            int x = spawn.getX() + o[0], z = spawn.getZ() + o[1];
             BlockPos pos = world.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
             if (fallback == null) fallback = pos;
             BlockPos below = pos.down();
             IBlockState belowState = world.getBlockState(below);
-            if (world.isAirBlock(pos)
-                    && belowState.getBlock().isSideSolid(belowState, world, below, EnumFacing.UP)) {
-                return pos;
-            }
+            if (world.isAirBlock(pos) && belowState.getBlock().isSideSolid(belowState, world, below, EnumFacing.UP)) return pos;
         }
         return fallback;
+    }
+
+    private static void fillBonus(WorldServer world, TileEntityChest chest, Random rnd) throws Exception {
+        Object manager = null;
+        for (java.lang.reflect.Method m : world.getClass().getMethods()) {
+            if (m.getParameterTypes().length == 0 &&
+                    m.getReturnType() == net.minecraft.world.storage.loot.LootTableManager.class) {
+                manager = m.invoke(world);
+                break;
+            }
+        }
+        LootTable table = ((net.minecraft.world.storage.loot.LootTableManager) manager)
+                .getLootTableFromLocation(new ResourceLocation("minecraft", "chests/spawn_bonus_chest"));
+        LootContext.Builder builder = new LootContext.Builder(world);
+        LootContext ctx = null;
+        for (java.lang.reflect.Method m : builder.getClass().getMethods()) {
+            if (m.getParameterTypes().length == 0 && m.getReturnType() == LootContext.class) {
+                ctx = (LootContext) m.invoke(builder);
+                break;
+            }
+        }
+        for (java.lang.reflect.Method m : table.getClass().getMethods()) {
+            Class<?>[] p = m.getParameterTypes();
+            if (p.length == 3 && p[0] == net.minecraft.inventory.IInventory.class &&
+                    p[1] == Random.class && p[2] == LootContext.class) {
+                m.invoke(table, chest, rnd, ctx);
+                return;
+            }
+        }
     }
 }
