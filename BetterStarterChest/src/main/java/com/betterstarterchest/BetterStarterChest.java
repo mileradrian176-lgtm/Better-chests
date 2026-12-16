@@ -96,8 +96,16 @@ public class BetterStarterChest {
                 break;
             }
         }
-        LootTable table = ((net.minecraft.world.storage.loot.LootTableManager) manager)
-                .getLootTableFromLocation(new ResourceLocation("minecraft", "chests/spawn_bonus_chest"));
+        LootTable table = null;
+        ResourceLocation location = new ResourceLocation("minecraft", "chests/spawn_bonus_chest");
+        for (java.lang.reflect.Method m : manager.getClass().getMethods()) {
+            Class<?>[] p = m.getParameterTypes();
+            if (p.length == 1 && p[0] == ResourceLocation.class && m.getReturnType() == LootTable.class) {
+                table = (LootTable) m.invoke(manager, location);
+                break;
+            }
+        }
+        if (table == null) throw new IllegalStateException("Could not find vanilla bonus chest loot table");
         LootContext.Builder builder = new LootContext.Builder(world);
         LootContext ctx = null;
         for (java.lang.reflect.Method m : builder.getClass().getMethods()) {
