@@ -1,0 +1,9 @@
+[
+  {
+    "modid": "deathpick",
+    "name": "Death Pick",
+    "description": "Every few deaths, choose 5 items to keep from a menu after respawning.",
+    "version": "${version}",
+    "mcversion": "${mcversion}"
+  }
+]
