@@ -20,7 +20,7 @@ jobs:
         run: unzip -o better-starter-chest.zip
       - name: Port Minecraft server world lookup for 1.11
         run: |
-          sed -i 's/server\\.getWorld(0)/server.worldServerForDimension(0)/g' BetterStarterChest/src/main/java/com/betterstarterchest/BetterStarterChest.java
+          sed -i 's/server[.]getWorld(0)/server.worldServerForDimension(0)/g' BetterStarterChest/src/main/java/com/betterstarterchest/BetterStarterChest.java
       - name: Configure Forge 1.11 project
         run: |
           cd BetterStarterChest
