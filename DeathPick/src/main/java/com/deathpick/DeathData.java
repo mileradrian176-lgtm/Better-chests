@@ -34,7 +34,7 @@ public class DeathData {
         List<ItemStack> out = new ArrayList<ItemStack>();
         NBTTagList list = d.getTagList("Pending", Constants.NBT.TAG_COMPOUND);
         for (int i = 0; i < list.tagCount(); i++) {
-            ItemStack s = ItemStack.loadItemStackFromNBT(list.getCompoundTagAt(i));
+            ItemStack s = new ItemStack(list.getCompoundTagAt(i));
             if (s != null) out.add(s);
         }
         return out;
