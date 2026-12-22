@@ -1,0 +1,20 @@
+name: Inspect Better Starter Chest source
+on:
+  push:
+    paths:
+      - ".github/workflows/inspect-betterstarterchest.yml"
+  workflow_dispatch:
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract source archive
+        run: |
+          unzip -q better-starter-chest.zip -d /tmp/bsc-source
+          echo "=== STARTERLOOT ==="
+          cat /tmp/bsc-source/BetterStarterChest/src/main/java/com/betterstarterchest/StarterLoot.java
+          echo "=== BUILD GRADLE ==="
+          cat /tmp/bsc-source/BetterStarterChest/build.gradle
+          echo "=== GRADLE PROPERTIES ==="
+          cat /tmp/bsc-source/BetterStarterChest/gradle.properties
