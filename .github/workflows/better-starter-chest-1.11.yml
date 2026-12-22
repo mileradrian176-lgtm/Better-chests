@@ -21,6 +21,9 @@ jobs:
       - name: Port Minecraft server world lookup for 1.11
         run: |
           sed -i 's/server[.]getWorld(0)/server.worldServerForDimension(0)/g' BetterStarterChest/src/main/java/com/betterstarterchest/BetterStarterChest.java
+      - name: Set mod metadata to Minecraft 1.11
+        run: |
+          grep -RIl '1[.]12[.]2' BetterStarterChest/src/main | xargs -r sed -i 's/1[.]12[.]2/1.11/g'
       - name: Configure Forge 1.11 project
         run: |
           cd BetterStarterChest
