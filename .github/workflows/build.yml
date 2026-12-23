@@ -13,6 +13,10 @@ jobs:
       - name: Unpack the source zip
         run: unzip -o better-starter-chest.zip
 
+      - name: Inspect starter chest source
+        run: |
+          find BetterStarterChest/src/main/java -type f -print -exec sed -n '1,280p' {} \\\;
+
       # The old ForgeGradle 2.3 can no longer download Forge 1.12.2, so we build
       # with the maintained CleanroomMC template (RetroFuturaGradle) instead.
       - name: Get the build template
