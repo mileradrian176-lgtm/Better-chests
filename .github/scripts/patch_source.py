@@ -4,6 +4,7 @@ root = Path("BetterStarterChest")
 src = root / "src/main/java/com/betterstarterchest"
 loot_path = src / "StarterLoot.java"
 loot = loot_path.read_text(encoding="utf-8")
+loot = loot.replace("Items.TOTEM_OF_UNDYING", "Items.TOTEM")
 
 better_marker = "        if (tier == StarterTier.BETTER) {\n"
 better_add = (
