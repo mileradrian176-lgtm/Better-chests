@@ -1,57 +1,34 @@
-name: Build mod
+name: Build Better Starter Chest for Minecraft 1.11
 
 on:
   push:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Unpack the source zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+      - name: Install Gradle 2.14.1
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-2.14.1-bin.zip
+          unzip -q gradle-2.14.1-bin.zip
+          echo "$PWD/gradle-2.14.1/bin" >> "$GITHUB_PATH"
+      - name: Unpack source
         run: unzip -o better-starter-chest.zip
-
-      # The old ForgeGradle 2.3 can no longer download Forge 1.12.2, so we build
-      # with the maintained CleanroomMC template (RetroFuturaGradle) instead.
-      - name: Get the build template
-        run: git clone --depth 1 https://github.com/CleanroomMC/ForgeDevEnv.git template
-
-      - name: Put our mod into the template
+      - name: Build for Minecraft 1.11
+        working-directory: BetterStarterChest
         run: |
-          cd template
-          rm -rf src/main/java/* src/test
-          cp -r ../BetterStarterChest/src/main/java/* src/main/java/
-          sed -i -E 's/^mod_id[[:space:]]*=.*/mod_id = betterstarterchest/' gradle.properties
-          sed -i -E 's/^mod_name[[:space:]]*=.*/mod_name = Better Starter Chest/' gradle.properties
-          sed -i -E 's/^root_package[[:space:]]*=.*/root_package = com.betterstarterchest/' gradle.properties
-          sed -i -E 's/^mod_version[[:space:]]*=.*/mod_version = 1.0.0/' gradle.properties
-          echo "---- gradle.properties ----"
-          cat gradle.properties
-          echo "---- source files ----"
-          find src -type f | sort
-
-      # Minecraft 1.12.2 code must be compiled with Java 8; Gradle itself runs on a newer Java.
-      - uses: actions/setup-java@v4
-        id: java8
+          gradle setupDecompWorkspace
+          gradle build --stacktrace
+      - uses: actions/upload-artifact@v4
         with:
-          distribution: temurin
-          java-version: 8
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 25
-
-      - name: Build
-        working-directory: template
-        run: |
-          chmod +x gradlew
-          ./gradlew build --no-daemon --stacktrace -Porg.gradle.java.installations.paths=${{ steps.java8.outputs.path }}
-
-      - name: Upload the jar
-        uses: actions/upload-artifact@v4
-        with:
-          name: better-starter-chest-jar
-          path: template/build/libs/*.jar
+          name: BetterStarterChest-Minecraft-1.11
+          path: BetterStarterChest/build/libs/*.jar
