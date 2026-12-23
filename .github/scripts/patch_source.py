@@ -9,11 +9,11 @@ better_marker = "        if (tier == StarterTier.BETTER) {\n"
 better_add = (
     "        if (tier == StarterTier.BETTER) {\n"
     "            // Guaranteed bonus loot plus a 30% Elytra chance.\n"
-    "            add(out, rnd, new ItemStack(Items.TOTEM_OF_UNDYING), 1.0);\n"
+    "            add(out, rnd, new ItemStack(Items.TOTEM), 1.0);\n"
     "            add(out, rnd, new ItemStack(Items.FIREWORKS, 32), 1.0);\n"
     "            add(out, rnd, new ItemStack(Items.ELYTRA), 0.3);\n"
 )
-if "new ItemStack(Items.TOTEM_OF_UNDYING)" not in loot:
+if "new ItemStack(Items.TOTEM)" not in loot:
     if better_marker not in loot:
         raise SystemExit("Could not locate BETTER loot block")
     loot = loot.replace(better_marker, better_add, 1)
@@ -23,13 +23,13 @@ best_add = (
     "        } else if (tier == StarterTier.BEST) {\n"
     "            // Guaranteed bonus loot plus a 50% Elytra chance. Keep these\n"
     "            // first so all requested items fit even if optional loot is full.\n"
-    "            add(out, rnd, new ItemStack(Items.TOTEM_OF_UNDYING), 1.0);\n"
+    "            add(out, rnd, new ItemStack(Items.TOTEM), 1.0);\n"
     "            add(out, rnd, new ItemStack(Items.FIREWORKS, 64), 1.0);\n"
     "            add(out, rnd, new ItemStack(Items.ELYTRA), 0.5);\n"
 )
 if "        } else if (tier == StarterTier.BEST) {" not in loot:
     raise SystemExit("Could not locate BEST loot block")
-if "new ItemStack(Items.TOTEM_OF_UNDYING)" in loot and "new ItemStack(Items.FIREWORKS, 64)" not in loot:
+if "new ItemStack(Items.TOTEM)" in loot and "new ItemStack(Items.FIREWORKS, 64)" not in loot:
     loot = loot.replace(best_marker, best_add, 1)
 loot_path.write_text(loot, encoding="utf-8")
 
