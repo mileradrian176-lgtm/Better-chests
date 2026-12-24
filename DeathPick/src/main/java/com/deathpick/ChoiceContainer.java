@@ -26,7 +26,7 @@ public class ChoiceContainer extends Container {
                 addSlotToContainer(new Slot(inv, r * 9 + c, 8 + c * 18, 18 + r * 18));
             }
         }
-        if (!player.worldObj.isRemote) {
+        if (!player.world.isRemote) {
             NBTTagCompound d = DeathData.get(player);
             List<ItemStack> items = DeathData.readPending(d);
             for (int i = 0; i < items.size() && i < SIZE; i++) {
@@ -48,7 +48,7 @@ public class ChoiceContainer extends Container {
 
     @Override
     public ItemStack slotClick(int slotId, int dragType, ClickType clickType, EntityPlayer player) {
-        if (player.worldObj.isRemote || finished) return null;
+        if (player.world.isRemote || finished) return null;
         if (slotId < 0 || slotId >= SIZE) return null;
         if (clickType != ClickType.PICKUP && clickType != ClickType.QUICK_MOVE) return null;
 
@@ -57,7 +57,7 @@ public class ChoiceContainer extends Container {
         if (stack == null) return null;
 
         if (!player.inventory.addItemStackToInventory(stack.copy())) {
-            player.addChatMessage(new TextComponentString("Your inventory is full!"));
+            player.sendMessage(new TextComponentString("Your inventory is full!"));
             return null;
         }
         slot.putStack(null);
@@ -67,7 +67,7 @@ public class ChoiceContainer extends Container {
         DeathData.writePending(d, remaining());
         d.setInteger("Taken", taken);
 
-        player.addChatMessage(new TextComponentString("Kept " + stack.getDisplayName()
+        player.sendMessage(new TextComponentString("Kept " + stack.getDisplayName()
                 + " (" + taken + "/" + DeathEvents.MAX_PICKS + ")"));
         if (taken >= DeathEvents.MAX_PICKS) finished = true;
         detectAndSendChanges();
@@ -87,14 +87,14 @@ public class ChoiceContainer extends Container {
     @Override
     public void onContainerClosed(EntityPlayer player) {
         super.onContainerClosed(player);
-        if (player.worldObj.isRemote) return;
+        if (player.world.isRemote) return;
         NBTTagCompound d = DeathData.get(player);
         if (!DeathData.hasPending(player)) return;
 
         List<ItemStack> rest = remaining();
         if (!rest.isEmpty()) {
             DeathData.dropAtDeathSpot(player, rest);
-            player.addChatMessage(new TextComponentString("The rest of your items dropped where you died."));
+            player.sendMessage(new TextComponentString("The rest of your items dropped where you died."));
         }
         DeathData.clearPending(d);
     }

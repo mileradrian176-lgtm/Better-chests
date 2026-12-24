@@ -56,7 +56,7 @@ public class DeathData {
     public static void dropAtDeathSpot(EntityPlayer player, List<ItemStack> items) {
         NBTTagCompound d = get(player);
         World w = DimensionManager.getWorld(d.getInteger("Dim"));
-        if (w == null) w = player.worldObj;
+        if (w == null) w = player.world;
         double x = d.getDouble("DX");
         double y = d.getDouble("DY");
         double z = d.getDouble("DZ");
@@ -70,7 +70,7 @@ public class DeathData {
         for (ItemStack s : items) {
             EntityItem e = new EntityItem(w, x, y, z, s);
             e.setDefaultPickupDelay();
-            w.spawnEntityInWorld(e);
+            w.spawnEntity(e);
         }
     }
 }
