@@ -103,7 +103,7 @@ public class DeathEvents {
             } else {
                 openDelay.remove(player.getUniqueID());
                 if (DeathData.hasPending(player) && player.openContainer == player.inventoryContainer) {
-                    player.openGui(DeathPick.instance, GuiHandler.CHOICE_GUI, player.worldObj,
+                    player.openGui(DeathPick.instance, GuiHandler.CHOICE_GUI, player.world,
                             (int) player.posX, (int) player.posY, (int) player.posZ);
                 }
             }
