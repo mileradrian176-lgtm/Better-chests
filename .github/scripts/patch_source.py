@@ -35,13 +35,13 @@ loot_path.write_text(loot, encoding="utf-8")
 main_path = src / "BetterStarterChest.java"
 main = main_path.read_text(encoding="utf-8")
 main = main.replace('acceptedMinecraftVersions = "[1.12.2]"',
-                    'acceptedMinecraftVersions = "[1.11.1]"')
+                    'acceptedMinecraftVersions = "[1.11.2]"')
 main = main.replace("server.getWorld(0)", "server.worldServerForDimension(0)")
 main_path.write_text(main, encoding="utf-8")
 
 info_path = root / "src/main/resources/mcmod.info"
 info = info_path.read_text(encoding="utf-8")
-info = info.replace('"mcversion": "${mcversion}"', '"mcversion": "1.11.1"')
+info = info.replace('"mcversion": "${mcversion}"', '"mcversion": "1.11.2"')
 info_path.write_text(info, encoding="utf-8")
 
 (root / "build.gradle").write_text("""buildscript {
@@ -49,22 +49,22 @@ info_path.write_text(info, encoding="utf-8")
     dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:2.2-SNAPSHOT' }
 }
 apply plugin: 'net.minecraftforge.gradle.forge'
-version = '1.11.1-1.0.0'
+version = '1.11.2-1.0.0'
 group = 'com.betterstarterchest'
 archivesBaseName = 'betterstarterchest'
 sourceCompatibility = 1.8
 targetCompatibility = 1.8
 minecraft {
-    version = "1.11.1-13.19.1.2199"
+    version = "1.11.2-13.19.1.2199"
     runDir = "run"
     mappings = "snapshot_20161220"
 }
 processResources {
     inputs.property "version", project.version
-    inputs.property "mcversion", "1.11.1"
+    inputs.property "mcversion", "1.11.2"
     from(sourceSets.main.resources.srcDirs) {
         include 'mcmod.info'
-        expand 'version': project.version, 'mcversion': '1.11.1'
+        expand 'version': project.version, 'mcversion': '1.11.2'
     }
     from(sourceSets.main.resources.srcDirs) { exclude 'mcmod.info' }
 }
