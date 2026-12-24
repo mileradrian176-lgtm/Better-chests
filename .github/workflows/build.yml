@@ -1,4 +1,4 @@
-name: Build Better Starter Chest for Minecraft 1.11.1
+name: Build Better Starter Chest for Minecraft 1.11.2
 
 on:
   push:
@@ -24,9 +24,9 @@ jobs:
           echo "/tmp/gradle-2.14.1/bin" >> "$GITHUB_PATH"
       - name: Unpack source
         run: unzip -o better-starter-chest.zip
-      - name: Apply Minecraft 1.11.1 loot and compatibility updates
+      - name: Apply Minecraft 1.11.2 loot and compatibility updates
         run: python3 .github/scripts/patch_source.py
-      - name: Build for Minecraft 1.11.1
+      - name: Build for Minecraft 1.11.2
         working-directory: BetterStarterChest
         run: |
           gradle --no-daemon setupDecompWorkspace
