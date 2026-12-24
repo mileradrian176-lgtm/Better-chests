@@ -33,6 +33,6 @@ jobs:
           gradle --no-daemon build --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: BetterStarterChest-Minecraft-1.11.1
+          name: BetterStarterChest-Minecraft-1.11.2
           path: BetterStarterChest/build/libs/*.jar
           if-no-files-found: error
