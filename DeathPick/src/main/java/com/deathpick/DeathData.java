@@ -70,7 +70,7 @@ public class DeathData {
         for (ItemStack s : items) {
             EntityItem e = new EntityItem(w, x, y, z, s);
             e.setDefaultPickupDelay();
-            w.spawnEntityInWorld(e);
+            w.spawnEntity(e);
         }
     }
 }
