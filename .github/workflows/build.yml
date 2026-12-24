@@ -29,8 +29,8 @@ jobs:
       - name: Build for Minecraft 1.11.2
         working-directory: BetterStarterChest
         run: |
-          gradle --no-daemon setupDecompWorkspace
-          gradle --no-daemon build --stacktrace
+          gradle --no-daemon setupDecompWorkspace -x downloadAssets
+          gradle --no-daemon build --stacktrace -x downloadAssets
       - uses: actions/upload-artifact@v4
         with:
           name: BetterStarterChest-Minecraft-1.11.2
