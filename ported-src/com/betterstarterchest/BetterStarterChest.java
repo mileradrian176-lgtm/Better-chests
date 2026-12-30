@@ -75,7 +75,7 @@ public class BetterStarterChest {
             if (fallback == null) fallback = pos;
             BlockPos below = pos.down();
             BlockState belowState = world.getBlockState(below);
-            if (world.isAirBlock(pos) && belowState.isSolidSide(world, below, Direction.UP)) return pos;
+            if (world.isAirBlock(pos) && belowState.getMaterial().isSolid()) return pos;
         }
         return fallback;
     }
