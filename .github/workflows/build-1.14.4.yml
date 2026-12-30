@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'better-starter-chest.zip'
+      - 'ported-src/**'
       - '.github/workflows/build-1.14.4.yml'
   workflow_dispatch:
 jobs:
@@ -21,6 +22,10 @@ jobs:
           echo "/tmp/gradle-4.9/bin" >> "$GITHUB_PATH"
       - name: Unpack source
         run: unzip -o better-starter-chest.zip
+      - name: Overlay Forge 1.14.4 implementation
+        run: |
+          mkdir -p BetterStarterChest/src/main/java/com/betterstarterchest
+          cp ported-src/com/betterstarterchest/*.java BetterStarterChest/src/main/java/com/betterstarterchest/
       - name: Configure Forge 1.14.4
         working-directory: BetterStarterChest
         run: |
@@ -43,10 +48,6 @@ jobs:
           }
           dependencies { minecraft 'net.minecraftforge:forge:1.14.4-28.2.0' }
           EOF
-      - name: Update mod metadata
-        run: |
-          find BetterStarterChest/src/main/java -name '*.java' -print0 | xargs -0 sed -i 's/\[1.11\]/[1.14.4]/g; s/\[1.12.2\]/[1.14.4]/g'
-          find BetterStarterChest/src/main/resources -name '*.info' -o -name '*.json' | xargs -r sed -i 's/"1.11"/"1.14.4"/g'
       - name: Build
         working-directory: BetterStarterChest
         run: gradle --no-daemon --refresh-dependencies build --stacktrace
