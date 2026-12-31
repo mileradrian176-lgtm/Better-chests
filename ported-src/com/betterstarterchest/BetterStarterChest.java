@@ -19,8 +19,8 @@ import net.minecraft.world.World;
 import net.minecraft.world.gen.Heightmap;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.common.DimensionManager;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.event.server.FMLServerStartedEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod(BetterStarterChest.MODID)
@@ -28,7 +28,8 @@ public class BetterStarterChest {
     public static final String MODID = "betterstarterchest";
 
     public BetterStarterChest() {
-        FMLJavaModLoadingContext.get().getModEventBus().addListener(this::serverStarted);
+        // Server lifecycle events are posted on the Forge event bus, not the mod bus.
+        MinecraftForge.EVENT_BUS.addListener(this::serverStarted);
     }
 
     private void serverStarted(FMLServerStartedEvent event) {
