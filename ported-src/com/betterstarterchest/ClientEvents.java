@@ -17,9 +17,10 @@ public class ClientEvents {
     @SubscribeEvent
     public static void onInitGui(GuiScreenEvent.InitGuiEvent.Post event) {
         if (event.getGui() instanceof CreateWorldScreen) {
-            // Post runs after the screen initializes; adding the widget in Pre
-            // gets it cleared when Screen#setWorldAndResolution initializes.
-            event.addWidget(new Button(10, 30, 170, 20, label(), button -> {
+            // Add after vanilla has finished laying out its widgets so the
+            // selector is not discarded by the screen's initialization.
+            int x = Math.max(10, event.getGui().width - 180);
+            event.addWidget(new Button(x, 30, 170, 20, label(), button -> {
                 StarterTier.selected = StarterTier.selected.next();
                 button.setMessage(label());
             }));
