@@ -17,7 +17,9 @@ public class ClientEvents {
     @SubscribeEvent
     public static void onInitGui(GuiScreenEvent.InitGuiEvent.Pre event) {
         if (event.getGui() instanceof CreateWorldScreen) {
-            event.addWidget(new Button(170, 20, 8, 8, label(), button -> {
+            // The previous port accidentally created an 8x8 button at x=170,
+            // making the selector effectively unusable. Give it a visible size.
+            event.addWidget(new Button(10, 30, 170, 20, label(), button -> {
                 StarterTier.selected = StarterTier.selected.next();
                 button.setMessage(label());
             }));
