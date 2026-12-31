@@ -72,10 +72,25 @@ jobs:
               }
           }
           dependencies { minecraft 'net.minecraftforge:forge:1.14.4-28.2.0' }
+          // Force Forge 1.14.4 metadata into the final mod JAR, even if the
+          // unpacked legacy project has a non-standard resource source set.
+          jar {
+              from('src/main/resources')
+              exclude 'mcmod.info'
+          }
           EOF
       - name: Build
         working-directory: BetterStarterChest
         run: gradle --no-daemon --refresh-dependencies build --stacktrace
+      - name: Verify Forge 1.14.4 mod metadata in output JAR
+        working-directory: BetterStarterChest
+        run: |
+          set -euxo pipefail
+          JAR=$(find build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' | head -n 1)
+          test -n "$JAR"
+          jar tf "$JAR" | grep -Fx 'META-INF/mods.toml'
+          ! jar tf "$JAR" | grep -Fx 'mcmod.info'
+          unzip -p "$JAR" META-INF/mods.toml | grep -F 'versionRange="[1.14.4]"'
       - uses: actions/upload-artifact@v4
         with:
           name: BetterStarterChest-Minecraft-1.14.4
